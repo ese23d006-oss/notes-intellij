@@ -1,0 +1,25 @@
+/* Өнгө, хэмжээг зөвхөн эндээс өөрчилнө */
+:root {
+    --bg: #f4f5fb;
+    --surface: #fff;
+    --text: #1f2333;
+    --primary: #6366f1;
+    --danger: #b91c1c;
+    --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; padding: 40px 16px; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); }
+main { max-width: 760px; margin: 0 auto; }
+
+input, textarea { width: 100%; padding: 12px; margin-bottom: 12px; border: 1px solid #dde0ea; border-radius: var(--radius); font: inherit; }
+textarea { min-height: 100px; resize: vertical; }
+
+.card { background: var(--surface); padding: 18px; border-radius: var(--radius); box-shadow: 0 4px 20px #0000000f; }
+.grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.grid li { display: flex; flex-direction: column; overflow-wrap: anywhere; }
+.grid p { flex: 1; white-space: pre-wrap; }
+
+.btn { border: 0; border-radius: var(--radius); padding: 10px 16px; font: inherit; cursor: pointer; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-danger { align-self: flex-end; background: #fee2e2; color: var(--danger); }
