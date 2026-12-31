@@ -4,26 +4,36 @@ import { renderNotes } from './ui.js';
 const $ = id => document.getElementById(id);
 
 async function load() {
-    const notes = await getNotes($('search').value);
-    renderNotes($('list'), notes, remove);
+    try {
+        const notes = await getNotes($('search').value);
+        renderNotes($('list'), notes, remove);
+    } catch {
+        alert('Жагсаалтыг ачаалж чадсангүй.');
+    }
 }
 
 async function remove(id) {
     if (!confirm('Устгах уу?')) return;
-    await deleteNote(id);
-    load();
+    try {
+        await deleteNote(id);
+    } catch {
+        alert('Устгаж чадсангүй.');
+        return;
+    }
+    await load();
 }
 
 $('form').onsubmit = async e => {
     e.preventDefault();
     try {
         await createNote({ title: $('title').value, content: $('content').value });
-        $('form').reset();
-        load();
     } catch {
         alert('Хадгалж чадсангүй. Гарчгаа оруулна уу.');
+        return;
     }
+    $('form').reset();
+    await load();
 };
 
 $('search').oninput = load;
-load();
+await load();
